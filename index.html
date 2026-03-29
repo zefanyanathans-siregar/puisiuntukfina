@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satu Minggu Terjaga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-warm: #fafaf5; /* Warna kertas lama, krem pucat */
+            --soft-gold: #fdf2e9; /* Krem hangat */
+            --text-sepia: #4a3721; /* Cokelat tua sepia (tidak hitam pekat) */
+            --accent-peach: #e9967a; /* Warna peach/jingga lembut untuk aksen */
+        }
+
+        body {
+            background-color: var(--bg-warm);
+            color: var(--text-sepia);
+            font-family: 'Cormorant Garamond', serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 150vh; /* Ruang untuk scroll */
+            overflow-x: hidden;
+            position: relative;
+            padding: 80px 0;
+        }
+
+        /* Ornamen Kupu-Kupu Siluet SVG (Tema Hangat) */
+        .butterfly {
+            position: fixed;
+            width: 130px;
+            height: 130px;
+            opacity: 0.12; /* Sangat samar, seperti cap air */
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bt-1 { top: 15%; left: 8%; animation: floatWarm 15s infinite ease-in-out; }
+        .bt-2 { bottom: 20%; right: 10%; animation: floatWarm 18s infinite ease-in-out reverse; }
+
+        @keyframes floatWarm {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-15px, -30px) rotate(8deg); }
+            100% { transform: translate(10px, 15px) rotate(-4deg); }
+        }
+
+        .container {
+            max-width: 620px;
+            padding: 70px 50px;
+            background: rgba(253, 242, 233, 0.6); /* Transparan hangat */
+            backdrop-filter: blur(5px); /* Efek kaca halus */
+            border-radius: 4px;
+            border: 1px solid rgba(74, 55, 33, 0.08); /* Border tipis warna sepia */
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 40px rgba(74, 55, 33, 0.03); /* Shadow halus */
+            text-align: center;
+        }
+
+        .poetry-body {
+            font-size: 1.4rem;
+            line-height: 2.5;
+            white-space: pre-line;
+            font-style: italic;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: var(--accent-peach);
+            font-family: 'Playfair Display', serif; /* Font berbeda untuk penekanan */
+            display: block;
+            margin: 30px 0;
+            font-size: 1.9rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(233, 150, 122, 0.1);
+        }
+
+        .insomnia-note {
+            margin-top: 70px;
+            padding-top: 35px;
+            border-top: 1px dashed rgba(74, 55, 33, 0.15); /* Garis putus-putus sepia */
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: #7a6a56; /* Warna cokelat medium */
+            letter-spacing: 1px;
+            line-height: 2;
+        }
+
+        /* Hidden audio element */
+        #warmAudio {
+            display: none;
+        }
+
+        .audio-status {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: rgba(7a, 6a, 56, 0.4);
+            font-family: 'Montserrat', sans-serif;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <svg class="butterfly bt-1" viewBox="0 0 100 100" fill="var(--accent-peach)"><path d="M50 50 C20 10 10 40 10 50 C10 60 20 90 50 50 C80 90 90 60 90 50 C90 40 80 10 50 50 Z" /></svg>
+    <svg class="butterfly bt-2" viewBox="0 0 100 100" fill="var(--accent-peach)"><path d="M50 50 C20 10 10 40 10 50 C10 60 20 90 50 50 C80 90 90 60 90 50 C90 40 80 10 50 50 Z" /></svg>
+
+    <div class="container">
+        <div class="poetry-body">
+            "Ada cahaya yang tak perlu diperkenalkan, ia hadir begitu saja di antara detik yang biasa, rindu bukan lagi hal yang tabu didalam pelu ku.
+            <span class="highlight">Wajahmu bee-</span>
+            seperti halaman puisi yang belum selesai dibaca, tenang, namun menyimpan banyak makna yang membuat siapa pun ingin tinggal lebih lama.
+
+            Matamu membawa cerita, tentang langit yang tak pernah lelah biru, tentang malam yang tetap indah meski tanpa bintang sekalipun.
+            Senyummu sederhana, tapi mampu meredakan riuh yang berisik di kepala.
+
+            Dan di antara semua itu, ada sesuatu yang sulit dijelaskan-sebuah pesona yang tak butuh nama, namun selalu berhasil membuat dunia terasa lebih lembut.
+
+            Namun kini, kelembutan itu terasa seperti sembilu yang pelan, menyisir ruang kosong di sisi tempat tidur yang kian dingin. Aku mulai hafal bagaimana pola retakan di langit-langit kamar, membayangkan garis wajahmu di sana, di antara bayang-bayang lampu jalan yang menyelinap masuk lewat jendela.
+            Rindu ini bukan sekadar bayang
+
+            ia menjelma nyawa kedua yang berdenyut lirih di sela sunyi memanggil namamu dengan suara yang tak terdengar
+
+            Sudah seminggu ini, kantuk adalah kawan lama yang enggan menyapa. Malam-malamku habis untuk menata rindu yang tak punya tempat pulang, memunguti sisa-isa tawamu yang masih tertinggal di sudut ingatan, hanya untuk menyadari bahwa jarak adalah jurang yang tak bisa kujembatani dengan kata-kata.
+
+            Aku lelah terjaga, namun aku lebih takut untuk terlelap; sebab di dalam mimpi, kau begitu nyata, dan terbangun adalah cara paling kejam untuk kehilanganmu sekali lagi.
+           
+            Aku mencoba memejam namun wajahmu justru kian terang seperti aksara yang ditulis ulang oleh kenangan di lembar pikiranku yang tak pernah benar-benar kosong
+
+            Kini aku hanya sisa-sisa percakapan yang mulai memucat, seperti kepak sayap kupu-kupu yang terjebak dalam badai biru yang asing—berusaha terbang namun sayapnya kian berat oleh rindu yang basah. Jika esok matahari terbit dan mataku masih terbuka, ketahuilah bahwa aku telah menukar seluruh tidurku hanya untuk memastikan namamu tidak hilang ditelan sunyi."
+        </div>
+
+        <div class="insomnia-note">
+            Puisi ini kubuat dalam satu minggu penuh tanpa tidur, tanpa jiwa yang menemani,
+            hanya ditemani sercercah harapan yang kadang pergi lalu kembali menghantui pikiranku
+             <br>
+            diantara siulan angin yang berhembus kencang dikala hujan mengguyur semesta
+            Malam menjadi panjang tanpa ujung sebab engkau tak hadir di sisinya dan aku, lelaki yang kau tinggalkan sepi, hanya mampu berjaga bersama rindu yang tak tahu cara pulang.
+        </div>
+    </div>
+
+    <audio id="warmAudio" loop>
+        <source src="lagufina.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="audio-status">♫ Musik akan terputar otomatis saat kamu mulai berinteraksi...</div>
+
+    <script>
+        // Fungsi untuk memulai audio saat ada interaksi pertama kali di halaman
+        function playWarmAudio() {
+            var audio = document.getElementById("warmAudio");
+            audio.play().then(() => {
+                // Berhasil diputar
+                document.querySelector('.audio-status').innerHTML = "♫ Musik sedang diputar";
+                // Hapus event listener setelah musik diputar agar tidak berjalan terus
+                window.removeEventListener('click', playWarmAudio);
+                window.removeEventListener('scroll', playWarmAudio);
+            }).catch(error => {
+                // Gagal diputar (biasanya karena belum ada interaksi)
+                console.log("Menunggu interaksi pengguna untuk memutar musik.");
+            });
+        }
+
+        // Jalankan fungsi saat pengguna mengklik atau men-scroll
+        window.addEventListener('click', playWarmAudio);
+        window.addEventListener('scroll', playWarmAudio);
+    </script>
+
+</body>
+</html>
